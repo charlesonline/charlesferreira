@@ -1,0 +1,32 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: maxx-me
+    restart: unless-stopped
+    volumes:
+      - ./:/usr/share/nginx/html/
+    networks:
+      - maxx-network
+    labels:
+      - "traefik.enable=true"
+
+      # HTTP -> HTTPS
+      - "traefik.http.routers.me-http.rule=Host(`me.maxxlab.com.br`)"
+      - "traefik.http.routers.me-http.entrypoints=web"
+      - "traefik.http.routers.me-http.middlewares=redirect-to-https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+
+      # HTTPS
+      - "traefik.http.routers.me.rule=Host(`me.maxxlab.com.br`)"
+      - "traefik.http.routers.me.entrypoints=websecure"
+      - "traefik.http.routers.me.tls=true"
+      - "traefik.http.routers.me.tls.certresolver=le"
+      - "traefik.http.services.me.loadbalancer.server.port=80"
+    deploy:
+      resources:
+        limits:
+          memory: 64m
+
+networks:
+  maxx-network:
+    external: true
