@@ -128,7 +128,7 @@ function setLanguage(lang, persist = true) {
   document.querySelector('meta[property="og:locale"]').content = lang === "pt" ? "pt_BR" : "en_US";
   document.querySelector('meta[name="twitter:title"]').content = translations[lang].pageTitle;
   document.querySelector('meta[name="twitter:description"]').content = translations[lang].metaDescription;
-  document.getElementById("langToggle").textContent = lang === "pt" ? "🇧🇷" : "🇺🇸";
+  document.getElementById("langToggle").textContent = lang === "pt" ? "🇺🇸" : "🇧🇷";
   document.getElementById("langToggle").setAttribute("aria-label", lang === "pt" ? "Mudar para inglês" : "Switch to Portuguese");
   updateThemeToggle();
 }
