@@ -17,5 +17,5 @@ window.SITE_CONFIG = {
   googleTagManagerId: "GTM-N3LQ8NJ7",
   // ID de mensuração do Google Analytics 4. Exemplo: "G-XXXXXXXXXX"
   // Usado somente quando googleTagManagerId estiver vazio.
-  googleAnalyticsId: ""
+  googleAnalyticsId: "G-RLL3XV149H"
 };
