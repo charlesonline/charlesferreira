@@ -56,7 +56,12 @@ function setPreferenceCookie(name, value) {
   document.cookie = `${name}=${value}; Max-Age=${preferenceCookieMaxAge}; Path=/; SameSite=Lax${secure}`;
 }
 const savedLanguage = getPreferenceCookie("site-language");
-let currentLang = savedLanguage === "en" ? "en" : "pt";
+const browserLanguage = [...(navigator.languages || []), navigator.language]
+  .map(language => language?.toLowerCase().split(/[-_]/)[0])
+  .find(language => language === "pt" || language === "en");
+let currentLang = savedLanguage === "pt" || savedLanguage === "en"
+  ? savedLanguage
+  : browserLanguage || "pt";
 const savedTheme = getPreferenceCookie("site-theme");
 let currentTheme = savedTheme === "light" || savedTheme === "dark"
   ? savedTheme
