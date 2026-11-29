@@ -13,7 +13,9 @@ window.SITE_CONFIG = {
   linkedin: "https://www.linkedin.com/in/charlesonline/",
   // Exemplo: "https://github.com/seu-usuario"
   github: "https://github.com/charlesonline",
+  // ID do contêiner Google Tag Manager. Exemplo: "GTM-N3LQ8NJ7"
+  googleTagManagerId: "GTM-N3LQ8NJ7",
   // ID de mensuração do Google Analytics 4. Exemplo: "G-XXXXXXXXXX"
-  // Deixe vazio para manter o Google Analytics desativado.
+  // Usado somente quando googleTagManagerId estiver vazio.
   googleAnalyticsId: ""
 };

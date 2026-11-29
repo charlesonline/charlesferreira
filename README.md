@@ -9,7 +9,7 @@ O tema escuro é o padrão. Use o botão no menu superior para alternar entre os
 - `index.html`: estrutura e conteúdo do site.
 - `styles.css`: identidade visual e layout responsivo.
 - `script.js`: idiomas, navegação, contatos configuráveis e formulário.
-- `config.js`: e-mail, perfis públicos e ID opcional do Google Analytics.
+- `config.js`: e-mail, perfis públicos e IDs opcionais do Google Tag Manager e Google Analytics.
 
 ## Configuração de contatos
 
@@ -19,7 +19,8 @@ Edite `config.js`:
 - `linkedin`: URL HTTPS do perfil no LinkedIn. Se estiver vazia, o link não aparece.
 - `github`: URL HTTPS do perfil no GitHub. Se estiver vazia, o link não aparece.
 - `whatsapp`: número com código do país, de 10 a 15 dígitos, sem espaços ou pontuação. Quando preenchido corretamente, exibe um link para iniciar uma conversa pelo WhatsApp e permite usar o formulário alternativo quando não há e-mail; vazio, o link não aparece.
-- `googleAnalyticsId`: ID de mensuração do Google Analytics 4 no formato `G-XXXXXXXXXX`. Enquanto estiver vazio, nenhum script do Google Analytics é carregado. Ao preencher um ID válido, a medição de páginas é ativada automaticamente.
+- `googleTagManagerId`: ID do contêiner Google Tag Manager (formato `GTM-...`). Quando preenchido, carrega o contêiner; configure nele uma tag do Google Analytics 4 para coletar métricas.
+- `googleAnalyticsId`: ID de mensuração do Google Analytics 4 no formato `G-XXXXXXXXXX`. Só é usado quando `googleTagManagerId` está vazio. Se ambos estiverem vazios, nenhum script de medição é carregado.
 
 `config.js` é enviado ao navegador e seus valores são públicos. Não coloque senhas, tokens ou outras credenciais nesse arquivo.
 

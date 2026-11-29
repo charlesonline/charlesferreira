@@ -65,10 +65,24 @@ document.documentElement.dataset.theme = currentTheme;
 document.querySelector('meta[name="theme-color"]').content = currentTheme === "dark" ? "#090f1c" : "#f5f8fc";
 const themeToggle = document.getElementById("themeToggle");
 const config = window.SITE_CONFIG || {};
+const googleTagManagerId = typeof config.googleTagManagerId === "string"
+  ? config.googleTagManagerId.trim()
+  : "";
 const googleAnalyticsId = typeof config.googleAnalyticsId === "string"
   ? config.googleAnalyticsId.trim()
   : "";
-if (googleAnalyticsId) {
+if (googleTagManagerId) {
+  if (/^GTM-[A-Z0-9]+$/.test(googleTagManagerId)) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const tagManagerScript = document.createElement("script");
+    tagManagerScript.async = true;
+    tagManagerScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(googleTagManagerId)}`;
+    document.head.appendChild(tagManagerScript);
+  } else {
+    console.error("SITE_CONFIG.googleTagManagerId must be a valid Google Tag Manager container ID (GTM-XXXXXXX).");
+  }
+} else if (googleAnalyticsId) {
   if (/^G-[A-Z0-9]{10}$/.test(googleAnalyticsId)) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function() {
