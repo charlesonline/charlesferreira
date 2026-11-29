@@ -65,6 +65,25 @@ document.documentElement.dataset.theme = currentTheme;
 document.querySelector('meta[name="theme-color"]').content = currentTheme === "dark" ? "#090f1c" : "#f5f8fc";
 const themeToggle = document.getElementById("themeToggle");
 const config = window.SITE_CONFIG || {};
+const googleAnalyticsId = typeof config.googleAnalyticsId === "string"
+  ? config.googleAnalyticsId.trim()
+  : "";
+if (googleAnalyticsId) {
+  if (/^G-[A-Z0-9]{10}$/.test(googleAnalyticsId)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", googleAnalyticsId);
+    const analyticsScript = document.createElement("script");
+    analyticsScript.async = true;
+    analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAnalyticsId)}`;
+    document.head.appendChild(analyticsScript);
+  } else {
+    console.error("SITE_CONFIG.googleAnalyticsId must be a valid Google Analytics 4 measurement ID (G-XXXXXXXXXX).");
+  }
+}
 function updateThemeToggle() {
   const isDark = currentTheme === "dark";
   themeToggle.textContent = isDark ? "☀" : "☾";
