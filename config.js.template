@@ -1,0 +1,8 @@
+window.SITE_CONFIG = {
+  email: "${SITE_EMAIL}",
+  whatsapp: "${SITE_WHATSAPP}",
+  linkedin: "${SITE_LINKEDIN}",
+  github: "${SITE_GITHUB}",
+  googleTagManagerId: "${SITE_GOOGLE_TAG_MANAGER_ID}",
+  googleAnalyticsId: "${SITE_GOOGLE_ANALYTICS_ID}"
+};
